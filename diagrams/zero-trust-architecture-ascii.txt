@@ -1,0 +1,49 @@
+# Architecture Overview
+
+This project deploys a zero trust network architecture in Azure using Terraform. The design focuses on segmentation, private endpoints, Azure Firewall, private DNS, and Azure Policy enforcement.
+
+## Components
+
+1. Hub virtual network containing Azure Firewall.
+2. Spoke virtual network for workloads.
+3. Private endpoints for Storage and Key Vault.
+4. Private DNS zones for internal name resolution.
+5. Azure Policy assignments for governance.
+6. Log Analytics workspace for diagnostics.
+
+## ASCII Architecture Diagram
+
++-----------------------------+
+|      Resource Group         |
++-----------------------------+
+|
+|
++-----------------------------+
+|        Hub VNet             |
++-----------------------------+
+|
+|
++-----------------------------+
+|       Azure Firewall        |
++-----------------------------+
+|
+|
++-----------------------------+
+|       Spoke VNet            |
++-----------------------------+
+|
+|
++-----------------------------+       +-----------------------------+
+| Private Endpoint (Storage)  | ----> |     Storage Account         |
++-----------------------------+       +-----------------------------+
+|
+|
++-----------------------------+       +-----------------------------+
+| Private Endpoint (KeyVault) | ----> |         Key Vault           |
++-----------------------------+       +-----------------------------+
+|
+|
++-----------------------------+
+|   Log Analytics Workspace   |
++-----------------------------+
+
